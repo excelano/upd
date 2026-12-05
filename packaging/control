@@ -1,5 +1,5 @@
 Package: upd
-Version: 0.2.3
+Version: 0.2.4
 Architecture: all
 Maintainer: David M. Anderson <david.anderson@excelano.com>
 Depends: sudo
