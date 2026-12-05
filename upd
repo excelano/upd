@@ -86,7 +86,7 @@ if on swiftly && has swiftly; then
 fi
 
 if on flutter && has flutter; then
-    flutter upgrade
+    flutter upgrade --verbose
     record flutter $?
 fi
 
