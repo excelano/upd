@@ -2,10 +2,20 @@
 # Author: David M. Anderson
 # Built with AI assistance (Claude, Anthropic)
 
-if [ $# -gt 0 ]; then
-    echo "usage: upd (takes no arguments)" >&2
-    exit 2
-fi
+# build-deb.sh writes the package's version here.
+VERSION=dev
+
+usage() {
+    echo "Usage: upd [-h | --help | -V | --version]"
+    echo "Updates every package manager and self-updating tool on this machine."
+}
+
+case "${1-}" in
+    "") [ $# -eq 0 ] || { usage >&2; exit 2; } ;;
+    -h | --help) usage; exit ;;
+    -V | --version) echo "upd $VERSION"; exit ;;
+    *) { echo "upd: unknown argument $1"; usage; } >&2; exit 2 ;;
+esac
 
 config="${XDG_CONFIG_HOME:-$HOME/.config}/upd/config"
 

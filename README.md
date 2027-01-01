@@ -28,9 +28,9 @@ It asks for your sudo password for apt and runs unattended after that.
 Firmware updates are off by default, because fwupd can stop to ask for
 confirmation and a reboot.
 
-upd takes no arguments and has no flags, not even `--help`. Given any
-argument, it prints a one-line usage message to stderr and exits with status 2
-before running anything, so a habitual `upd --help` cannot start an update.
+`upd --help` and `upd --version` answer without updating anything. upd takes no
+other argument: given one, it says so on stderr and exits with status 2 before
+running anything.
 
 ## Choosing what runs
 
